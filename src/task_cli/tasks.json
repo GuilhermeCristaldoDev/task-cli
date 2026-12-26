@@ -1,33 +1,26 @@
 {
-  "last_id": 4,
-  "tasks": [
-    {
+  "last_id": 5,
+  "tasks": {
+    "1": {
       "id": 1,
-      "description": "bom dia",
+      "description": "ler 3 livros",
       "status": "todo",
-      "createdAt": "2026-12-26T17:34:53",
+      "createdAt": "2026-12-26T18:20:09",
       "updatedAt": null
     },
-    {
-      "id": 2,
-      "description": "bom dia",
-      "status": "todo",
-      "createdAt": "2026-12-26T17:34:57",
-      "updatedAt": null
-    },
-    {
+    "3": {
       "id": 3,
-      "description": "bom dia",
+      "description": "varrer casa",
       "status": "todo",
-      "createdAt": "2026-12-26T17:38:44",
+      "createdAt": "2026-12-26T18:25:10",
       "updatedAt": null
     },
-    {
+    "4": {
       "id": 4,
-      "description": "ler 4566 livros",
+      "description": "varrer casa",
       "status": "todo",
-      "createdAt": "2026-12-26T18:01:21",
+      "createdAt": "2026-12-26T18:26:29",
       "updatedAt": null
     }
-  ]
+  }
 }
