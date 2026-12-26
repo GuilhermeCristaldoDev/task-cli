@@ -1,0 +1,33 @@
+{
+  "last_id": 4,
+  "tasks": [
+    {
+      "id": 1,
+      "description": "bom dia",
+      "status": "todo",
+      "createdAt": "2026-12-26T17:34:53",
+      "updatedAt": null
+    },
+    {
+      "id": 2,
+      "description": "bom dia",
+      "status": "todo",
+      "createdAt": "2026-12-26T17:34:57",
+      "updatedAt": null
+    },
+    {
+      "id": 3,
+      "description": "bom dia",
+      "status": "todo",
+      "createdAt": "2026-12-26T17:38:44",
+      "updatedAt": null
+    },
+    {
+      "id": 4,
+      "description": "ler 4566 livros",
+      "status": "todo",
+      "createdAt": "2026-12-26T18:01:21",
+      "updatedAt": null
+    }
+  ]
+}
