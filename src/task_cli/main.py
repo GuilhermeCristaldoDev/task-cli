@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from .Task import Task
+from .StatusEnum import Status
 
 TASKS_DIR = Path(__file__).resolve().parent / "tasks.json"
 
@@ -60,10 +61,33 @@ def cmd_delete(args: list[str]) -> None:
 
     print(f"Tarefa deletada com sucesso ({deleted['id']})")
 
+def cmd_list(args: list[str]):
+    data = load_data()
+    tasks = [Task.from_dict(task) for task in data["tasks"].values()]
+
+    if args:
+        try: 
+            status_filter = Status(args[0].lower())
+        except ValueError:
+            opcoes = ", ".join(s.value for s in Status)
+            print(f"Status invalido: {args[0]}. Opções validas: {opcoes}")
+            return
+
+        tasks = [t for t in tasks if t.status == status_filter]
+
+    if not tasks:
+        print("Nenhuma task encontrada")
+        return
+
+    for task in tasks:
+        print(task)
+
+    
 
 COMMANDS = {
     "add": cmd_add,
     "delete": cmd_delete,
+    "list": cmd_list,
 }
         
 def main() -> None:
