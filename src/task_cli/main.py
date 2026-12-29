@@ -4,6 +4,7 @@ from pathlib import Path
 
 from .Task import Task
 from .StatusEnum import Status
+from .utils import load_data, save_data, find_task_by_id, update_task
 
 TASKS_DIR = Path(__file__).resolve().parent / "tasks.json"
 
@@ -11,16 +12,7 @@ if not TASKS_DIR.is_file():
     inicial_state = {"last_id": 0, "tasks": {}}
     TASKS_DIR.write_text(
         json.dumps(inicial_state, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
-
-def load_data() -> dict:
-    return json.loads(TASKS_DIR.read_text(encoding="utf-8"))
-
-def save_data(data: dict) -> None:
-    TASKS_DIR.write_text(json.dumps(
-        data, ensure_ascii=False, indent=2
-    ), encoding="utf-8")
-    
+    )    
 
 def cmd_add(args: list[str]) -> None:
     if not args:
@@ -32,13 +24,13 @@ def cmd_add(args: list[str]) -> None:
         print("Erro: a descrição não pode ser vazia")
         return
 
-    data = load_data()
+    data = load_data(TASKS_DIR)
 
     data["last_id"] += 1
     task = Task(data["last_id"], description)
 
     data["tasks"][str(task.id)] = task.to_dict()
-    save_data(data)
+    save_data(TASKS_DIR, data)
 
     print(f"Task adicionada com sucesso. (ID:{task.id})")
 
@@ -49,7 +41,7 @@ def cmd_delete(args: list[str]) -> None:
 
     task_id = args[0].strip()
 
-    data = load_data()
+    data = load_data(TASKS_DIR)
 
     deleted = data["tasks"].pop(task_id, None)
 
@@ -57,12 +49,12 @@ def cmd_delete(args: list[str]) -> None:
         print("Essa tarefa não existe ou já foi deletada!")
         return
 
-    save_data(data)
+    save_data(TASKS_DIR, data)
 
     print(f"Tarefa deletada com sucesso ({deleted['id']})")
 
 def cmd_list(args: list[str]):
-    data = load_data()
+    data = load_data(TASKS_DIR)
     tasks = [Task.from_dict(task) for task in data["tasks"].values()]
 
     if args:
@@ -82,12 +74,36 @@ def cmd_list(args: list[str]):
     for task in tasks:
         print(task)
 
-    
+def cmd_mark_done(args: list[str]):
+    if not args:
+        print("Erro: informe o ID da tarefa!")
+        return
+
+    task_id = args[0].strip()
+
+    task = find_task_by_id(TASKS_DIR, task_id)
+
+    if not task:
+            print(f"Task inexistente! (ID:{task_id})")
+            return
+
+    task_instance = Task.from_dict(task)
+
+    task_instance.mark_done()
+
+    data = update_task(TASKS_DIR, task_id, task_instance.to_dict())
+
+    save_data(TASKS_DIR, data)
+
+    print(f"Tarefa atualizada com sucesso! (ID:{task_id})")
+
+
 
 COMMANDS = {
     "add": cmd_add,
     "delete": cmd_delete,
     "list": cmd_list,
+    "mark-done": cmd_mark_done,
 }
         
 def main() -> None:
